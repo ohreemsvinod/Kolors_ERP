@@ -1,0 +1,26 @@
+import { QueryClient } from "@tanstack/react-query";
+import { createRouter } from "@tanstack/react-router";
+import { routeTree } from "./routeTree.gen";
+
+export const getRouter = () => {
+  const queryClient = new QueryClient({
+    defaultOptions: {
+      queries: {
+        // Live-refresh every 2 seconds across ERP and storefront
+        refetchInterval: 2000,
+        refetchIntervalInBackground: false,
+        refetchOnWindowFocus: true,
+        staleTime: 0,
+      },
+    },
+  });
+
+  const router = createRouter({
+    routeTree,
+    context: { queryClient },
+    scrollRestoration: true,
+    defaultPreloadStaleTime: 0,
+  });
+
+  return router;
+};
